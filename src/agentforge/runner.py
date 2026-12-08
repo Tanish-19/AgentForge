@@ -23,7 +23,8 @@ from .guarded_python import RestrictedExecutor
 from .tasks import Task, json_text
 
 
-EXECUTION_PROFILES = ("legacy", "calibrated", "text-code")
+CODE_PROFILES = frozenset({"text-code", "text-code-v2", "text-code-v3", "text-code-v4"})
+EXECUTION_PROFILES = ("legacy", "calibrated", *sorted(CODE_PROFILES))
 CODE_SYSTEM_PROMPT = """Solve by returning one Python block using <code> and </code> tags.
 Use read_fixture() to get the current input. JSON fixtures are already parsed into Python
 lists or dictionaries. CSV fixtures are lists of rows of strings, including the header.
@@ -34,8 +35,44 @@ No imports, eval, exec, files, network, dynamic attributes or arbitrary function
 ordinary assignments, loops, comprehensions, indexing, str.splitlines(), str.split(),
 list.append(), dict.fromkeys(), and basic builtins such as int, len, sum, max, min, and sorted.
 You can read, compute and submit in one block. Keep the code short."""
+CODE_SYSTEM_PROMPT_V2 = """Return one short Python action between <code> and </code>.
+Read once with read_fixture() and submit the requested Python value with final_answer(value).
+There are no paths or imports. CSV is already a list of rows of strings. Row 0 contains
+headers. Use numeric indices, skip row 0 in computations and use int() for numeric cells.
+JSON is already a Python dict or list. Use bracket indexing for keys and nested values.
+Booleans are Python True and False. Use if tests or list comprehensions for filtering.
+Use simple assignment, indexing, slices, comparisons, loops, comprehensions and basic
+builtins such as int, len, sum, min, max and sorted. Python snippets are text to reason
+about. str.split(), list.append() and dict.fromkeys() are available.
+No parsing libraries, file access, function definitions or eval. Submit in the same block."""
 
 START_PROMPT = "Read the input with read_fixture. Send your final result using final_answer. Follow the requested answer format."
+
+
+def fixture_schema(task: Task) -> str:
+    """Describe exposed CSV headers or JSON shape without including data values."""
+    if task.family == "csv":
+        header = next(csv.reader(io.StringIO(task.fixture)), [])
+        columns = [f"{i}={name}" for i, name in enumerate(header[:12]) if re.fullmatch(r"[A-Za-z_][A-Za-z_0-9]{0,31}", name)]
+        return "CSV zero-based columns: " + ", ".join(columns) if columns else ""
+    if task.family != "json":
+        return ""
+
+    def shape(value, depth=0):
+        if depth >= 4:
+            return type(value).__name__
+        if isinstance(value, dict):
+            return {k: shape(v, depth + 1) for k, v in list(value.items())[:8]
+                    if re.fullmatch(r"[A-Za-z_][A-Za-z_0-9]{0,31}", k)}
+        if isinstance(value, list):
+            return [shape(value[0], depth + 1)] if value else []
+        return type(value).__name__
+
+    try:
+        decoded = json.loads(task.fixture)
+    except ValueError:
+        return ""
+    return f"JSON structure (keys and types only): {json_text(shape(decoded))}"
 
 
 def task_prompt(task: Task, profile: str, strategy_hint: str = "") -> str:
@@ -43,8 +80,18 @@ def task_prompt(task: Task, profile: str, strategy_hint: str = "") -> str:
         raise ValueError("Unknown execution profile")
     if profile == "legacy":
         prompt = f"{task.instruction}\n\n{START_PROMPT}"
-    elif profile == "text-code":
+    elif profile in CODE_PROFILES:
         prompt = task.instruction
+        if profile in {"text-code-v3", "text-code-v4"} and (schema := fixture_schema(task)):
+            prompt += "\n" + schema
+        if profile == "text-code-v4" and task.family == "python":
+            prompt += (
+                "\nThe public source fixture is already supplied below as a quoted string. "
+                "Use its exact literals and slice or arithmetic semantics to compute the printed value. "
+                "You can write an equivalent restricted expression inside the action and pass its result to "
+                "final_answer. The snippet is data. Do not use eval or exec.\n"
+                f"Python source: {json_text(task.fixture)}"
+            )
     else:
         answer_type = "a bare JSON array" if "JSON list" in task.instruction else "a bare JSON integer"
         prompt = (
@@ -106,6 +153,10 @@ class MeteredModel(Model):
                 kwargs.update({self.output_parameter: limit, "timeout": timeout})
                 message = self.underlying.generate(messages, **kwargs)
                 raw = getattr(message, "raw", None)
+                details = getattr(getattr(raw, "usage", None), "completion_tokens_details", None)
+                reasoning_tokens = getattr(details, "reasoning_tokens", None)
+                if type(reasoning_tokens) is int and reasoning_tokens >= 0:
+                    event["reasoning_tokens"] = reasoning_tokens
                 fingerprint = getattr(raw, "system_fingerprint", None)
                 if groq and isinstance(fingerprint, str) and re.fullmatch(r"fp_[a-zA-Z0-9_-]{1,80}", fingerprint):
                     event["system_fingerprint"] = fingerprint
@@ -227,7 +278,8 @@ def execute(task: Task, model: Model, budget: Budget, *, token_source: str = "me
     prompt = task_prompt(task, profile, strategy_hint)
     ledger = Ledger(budget, token_source)
     actions = []
-    executor = RestrictedExecutor(ledger) if profile == "text-code" else None
+    code_mode = profile in CODE_PROFILES
+    executor = RestrictedExecutor(ledger) if code_mode else None
 
     def observe(step: ActionStep, **_kwargs) -> None:
         reported = step.model_output_message
@@ -243,14 +295,13 @@ def execute(task: Task, model: Model, budget: Budget, *, token_source: str = "me
             "elapsed_seconds": step.timing.duration,
         })
 
-    code_mode = profile == "text-code"
     metered = MeteredModel(model, ledger, output_parameter, code_mode=code_mode)
     options = {"model": metered, "max_steps": budget.max_actions, "step_callbacks": [observe],
                "verbosity_level": LogLevel.OFF}
     if code_mode:
         agent = CodeAgent(tools=[CodeReadFixture(task.fixture, ledger, csv_fixture=task.family == "csv"), MeteredFinalAnswer(ledger)],
                           executor=executor, use_structured_outputs_internally=False, **options)
-        agent.prompt_templates["system_prompt"] = CODE_SYSTEM_PROMPT
+        agent.prompt_templates["system_prompt"] = CODE_SYSTEM_PROMPT if profile == "text-code" else CODE_SYSTEM_PROMPT_V2
     else:
         agent = ToolCallingAgent(
             tools=[ReadFixture(task.fixture, ledger),

@@ -1,72 +1,121 @@
 # AgentForge
 
-Reliability-Weighted and Cost-Aware Experience Learning for Autonomous AI Agents.
+AgentForge is a reproducible engineering project for deciding when an AI agent should reuse a strategy, answer without one, or suppress an expensive or harmful strategy. It combines an unchanged smolagents executor with typed task verification, measured token accounting, paired Bayesian inference and explicit abstention.
 
-The benchmark foundation uses a pinned, unmodified smolagents agent, procedural task fixtures, independent programmatic scoring and per-request cost accounting. See the [foundation report](BENCHMARK_FOUNDATION_REPORT.md) for measured results, the [protocol](BENCHMARK_PROTOCOL.md) for the registered comparison design and the [architecture](AGENTFORGE_ARCHITECTURE.md) for the planned strategy layer.
+The exploratory results motivate the design. Plain and similarity each verified all 60 evaluation tasks. Plain used 21,590 recipient tokens versus 23,200 for similarity. The cost-aware policy abstained everywhere and incurred **2.05×** the full tokens per verified task once build and fitting were included. Relevant cross-model hints tied plain at 9/12. The transfer cost was incomplete. [Efficiency findings](EFFICIENCY_EVALUATION_REPORT.md) · [Transfer findings](CROSS_MODEL_TRANSFER_REPORT.md)
 
-## Setup
+## Install and run
 
-Run from the project root with the smolagents clone present at commit `d70f95ee6f03f670b05db903504b5d4c31d388c2`. AgentForge checks the commit, clean status and editable source path before executing. The tested setup used arm64 Python 3.13.5.
+Use Python 3.11 or later, Git and uv. Run from the repository root. The validated environment was macOS arm64 with Python 3.13.5.
 
 ```sh
-git -C smolagents rev-parse HEAD
+git submodule update --init smolagents
 uv sync --locked --extra test
+uv run --locked agentforge doctor
 uv run --locked pytest -q
+uv run --locked agentforge demo
 ```
 
-smolagents is distributed under [Apache-2.0](smolagents/LICENSE). Its checkout contains the original copyright and attribution. The Qwen model weights and Ollama runtime have their own distribution terms.
+The submodule is pinned to `d70f95ee6f03f670b05db903504b5d4c31d388c2`. The health check verifies the editable source path and clean upstream checkout. Offline demonstration and tests require no model downloads or credentials.
 
-## Frozen pilot
+## Submit and inspect
 
 ```sh
-uv run --locked agentforge verify-dataset benchmarks/pilot-v1 \
-  --manifest-sha256 79b8382c7446d0788568f6dd619acf1ecbe1389b1119867066c230deba8b3f4d
-
-uv run --locked agentforge generate benchmarks/reproduction-v1 \
-  --seed 101 --seed 203 --seed 307 --per-template 4
+uv run --locked agentforge submit examples/count-active.json --model scripted --policy utility
+uv run --locked agentforge inspect json_count --policy cost-aware --scenario sparse
+uv run --locked agentforge demo --scenario costly
+uv run --locked agentforge dashboard runs/project-dashboard.html
 ```
 
-The generated manifest must have the same digest. Generation requires a new directory. A held-out run requires the published manifest digest and the whole split. The local pilot is reproducible from published sources. Use a withheld release for final hypotheses.
+The example verifies the answer **3**. The built-in demo fixture verifies **2**. A submission is JSON with exactly `operation` and `data`. Supported operations are `json_count`, `json_select`, `numeric_sum`, `numeric_span`, `transform_sort`, and `clean_unique`. Use `--output` with a new path to save a JSON receipt. The submission interface reports the candidate hint, provenance, evidence support, uncertainty, decision, tool calls, token coverage and typed verdict. [Example input](examples/count-active.json) · [Schemas and examples](DEMONSTRATION_GUIDE.md)
 
-## Live baseline
+| Policy | Behavior |
+| --- | --- |
+| `plain` | Serve the task without a hint |
+| `similarity` | Supply a reviewed recipe for the matching operation |
+| `utility` | Require positive marginal posterior utility and the correctness guard |
+| `cost-aware` | Apply the same guard after charging the amortized build and fitting costs |
 
-Start Ollama with one worker and a 4,096-token context. Pull `qwen3:0.6b` or `qwen3:1.7b` into the server's configured model store. The verified smoke used a workspace Ollama server on port 11455. With the audit binary and cached weights present, start it from the project root.
+The scripted model uses fixed restricted expressions through CodeAgent and labels its token values as synthetic. `--scenario helpful`, `costly`, `harmful` and `sparse` exercise supply, suppression and abstention. A Groq submission uses recorded evidence only when the exact model, operation, and verified local fit receipts match. Otherwise the utility policy uses the cold-start state. `--horizon` sets the user workflow's hypothetical amortization horizon and defaults to 60.
+
+### Model configuration
+
+| Model identifier | Scope |
+| --- | --- |
+| `scripted` | Offline default and deterministic demo |
+| `qwen/qwen3.8-27b` | Groq Free opt-in. Wire identity verified in recorded experiments and product smoke. |
+| `openai/gpt-oss-20b` | Groq Free opt-in. Wire identity verified in the transfer experiment. |
+| `openai/gpt-oss-120b` | Supported Groq opt-in configuration with historical receipts. |
+
+For optional Groq execution, store `GROQ_API_KEY` in an owner-only `.env` or in the environment. Confirm the account is on Free and set `GROQ_FREE_TIER_CONFIRMED=1`. The live command sends fixture text to Groq. The stock benchmark CLI also contains historical Ollama and provider adapters. [Provider setup and qualification](GROQ_QUALIFICATION_REPORT.md)
 
 ```sh
-OLLAMA_HOST=127.0.0.1:11455 OLLAMA_MODELS="$PWD/.audit-baseline/ollama/models" \
-  OLLAMA_CONTEXT_LENGTH=4096 OLLAMA_NUM_PARALLEL=1 OLLAMA_MAX_LOADED_MODELS=1 \
-  OLLAMA_NO_CLOUD=1 .audit-baseline/ollama/ollama serve
+uv run --locked agentforge doctor --groq
+uv run --locked agentforge submit examples/count-active.json \
+  --model qwen/qwen3.8-27b --policy cost-aware --allow-external
 ```
 
-Run from another shell. Results go into new directories.
+The recorded one-task workflow smoke verified **3** using one request and **281 measured tokens**. The provider echoed the exact requested Qwen identifier. Live experiments and the smoke used the confirmed Free plan at $0. [Functional smoke](runs/product-live-demo.json)
+
+## Architecture
+
+```mermaid
+flowchart LR
+    A[Typed submission] --> B[Reviewed recipe and recipient evidence]
+    B --> C[Accuracy and utility safeguards]
+    C --> D[Hint or abstention]
+    D --> E[Stock smolagents CodeAgent]
+    E --> F[Restricted fixture and answer tools]
+    F --> G[Independent typed verifier]
+    E --> H[Usage and budget ledger]
+    G --> I[Submission receipt]
+    H --> I
+    J[(Historical paired receipts and SQLite)] --> B
+    J --> K[Static reporting]
+    I --> K
+```
+
+AgentForge contributes checkpointed matched experiments, deterministic strategy extraction, scoped and auditable strategy memory, strict usage eligibility, correctness-protected Bayesian utility, and static reporting. It uses Python, Typer, Rich, SQLite, uv, smolagents, the OpenAI-compatible SDK, and pytest. The runner limits calls, tokens, time and tool capabilities. Task outcome verification is independent of model-produced prose. [Architecture notes](AGENTFORGE_ARCHITECTURE.md)
+
+### Mathematical foundations
+
+Directional accuracy uses a Beta posterior with `Beta(1 + gains, 1 + losses)` for which arm wins among discordant pairs. Continuous utility uses
+
+```text
+U = (verified_hint − verified_plain) − λ log(total_hint_tokens / total_plain_tokens)
+```
+
+Eligible concordant outcomes contribute cost evidence. A normal–inverse-gamma working model gives a Student-t posterior on mean utility. Same-recipient siblings weakly center the prior. A separate exact bound on comparator-only successes limits correctness risk. The experimental default λ is 0.25. Costs with missing usage remain unavailable. [Priors and decision rules](BAYESIAN_UTILITY_DESIGN.md)
+
+## Experiments and reporting
+
+| Stage | Recorded finding |
+| --- | --- |
+| V1 qualification | The final V1 Qwen screen verified 30/36 and missed the original ceiling and Python coverage requirements. |
+| V2 capability and fit | Capability verified 36/36. Plain and similarity tied across all 36 fit blocks, leaving the original directional activation gate unmet. |
+| V3 challenge development | Verified 4/12. The family coverage and complete usage requirements failed. |
+| Efficiency holdback | Sixty disjoint fixtures, six logical policies, and 274 fully measured requests. Both utility arms abstained 60/60. Full cost-aware efficiency was unsupported. |
+| Cross-model transfer | Twelve disjoint fixtures. Relevant and plain tied 9/12 with three gains and three losses. Thirty rejected requests had unknown usage. |
+
+The main evaluation used paired objective results, a matched neutral context, an irrelevant recipe control, and a task-level family-stratified bootstrap. Exact-prompt coalescing reduced physical calls and leaves repeated-draw variance unmeasured. The same V2 blocks that fitted the utility estimates were excluded from evaluation. The sealed confirmatory release remains under pending independent custody and evaluator review. [Methodology audit](METHODOLOGY_CRITICAL_REVIEW.md) · [Registered efficiency protocol](EFFICIENCY_EVALUATION_PROTOCOL.md)
 
 ```sh
-for seed in 11 23; do
-  uv run --locked agentforge run benchmarks/pilot-v1 "runs/qwen06-$seed" \
-    --model qwen3:0.6b --base-url http://127.0.0.1:11455/v1 \
-    --model-seed "$seed" --split validation --limit 6 \
-    --model-revision 7df6b6e09427a769808717c0a93cadc4ae99ed4eb8bf5ca557c90846becea435 \
-    --manifest-sha256 79b8382c7446d0788568f6dd619acf1ecbe1389b1119867066c230deba8b3f4d
-done
-
-uv run --locked agentforge summarize-runs runs/qwen06-11 runs/qwen06-23
+uv run --locked agentforge costs
+uv run --locked agentforge efficiency results runs/efficiency-v1-evaluation
+uv run --locked agentforge efficiency results runs/efficiency-v1-transfer
+uv run --locked agentforge efficiency fit runs/qwen-development-v2-eligibility runs/qwen-development-v2-fit
 ```
 
-For the 1.7B capability probe, select `qwen3:1.7b`, model seed `11`, a new output directory and digest `8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7`. For an installed Ollama server on port 11434, omit `--base-url`. For a compatible external endpoint, set `AGENTFORGE_API_KEY` in the environment and supply `--provider openai --base-url https://…/v1 --model MODEL --allow-external` after explicit approval. The external profile assumes tool calling and OpenAI-style completion usage. Scripted tests cover its shared SDK adapter. Live external API validation remains pending.
+The archived analyses and their links require the local run receipts. A fresh checkout can run the offline workflow and generate a synthetic demonstration dashboard. The historical experiment CLI and registrations remain available for auditing. [Results dashboard](runs/efficiency-v1-dashboard.html)
 
-The CLI writes `run.json`, `trials.jsonl` and `summary.json`. A completed run can include failed tasks. Exit codes indicate CLI or setup failures independently of task correctness.
+## Project documentation
 
-## Baseline calibration and persistent strategies
+- [Final project report and resume description](FINAL_PROJECT_REPORT.md)
+- [Engineering validation and audit](ENGINEERING_VALIDATION_REPORT.md)
+- [Amortized cost and break-even projections](AMORTIZED_COST_ANALYSIS.md)
+- [Demonstration guide and interview walkthrough](DEMONSTRATION_GUIDE.md)
+- [Research limitations and future work](RESEARCH_LIMITATIONS.md)
 
-Use `agentforge run --profile calibrated` to select the shared sequential tool and bare JSON prompt. With `--memory-db PATH --memory-mode learn`, a learning-split run records safe execution evidence and can propose a catalog recipe. Use `--memory-mode retrieve` with the same database to rank applicable candidates, supply one hint and record the exposure. Exploratory validation demonstrations use separate databases with `--demo-memory`. Use `agentforge memory inspect`, `search` and `export` to review evidence.
+## Attribution
 
-See [Baseline calibration](BASELINE_CALIBRATION_REPORT.md) for the model screen, hardware limits and confirmatory registration. See [Strategy learning](STRATEGY_LEARNING_REPORT.md) for the evidence schema and reproduction of the live demonstration.
-
-
-## Qualification and matched exposure
-
-The [model qualification report](MODEL_QUALIFICATION_REPORT.md) contains the registered 36-task screen, local resource measurements, and external provider setup. The [strategy exposure report](STRATEGY_EXPOSURE_REPORT.md) describes the paired collector and offline scripted evidence. Use the guarded local harness for qualification. Live exposure requires a matching qualifying run and a same-model demo strategy snapshot.
-
-## Groq Free
-
-Enter `GROQ_API_KEY` in the gitignored, owner-only workspace `.env` and set `GROQ_FREE_TIER_CONFIRMED=1` after confirming the key belongs to a Groq **Free** organization. Use the named `groq` provider and `--allow-external`. See the [Groq qualification report](GROQ_QUALIFICATION_REPORT.md) for candidate selection and checkpoint/resume commands and the [Groq strategy readiness report](GROQ_STRATEGY_READINESS_REPORT.md) for the gated live comparison.
+AgentForge uses Hugging Face's smolagents at the exact pinned revision. The nested checkout preserves its original copyright and [Apache-2.0 license](smolagents/LICENSE). The [upstream README](smolagents/README.md) identifies the maintainers and upstream project. Hosted model providers and local model runtimes have their own terms.

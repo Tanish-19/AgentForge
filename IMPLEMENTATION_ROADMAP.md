@@ -12,7 +12,7 @@ The benchmark comes first. Later experiments test whether reliability and cost i
 | P2 | Transfer, retirement and recovery | High, 6–10 days | Donor and same-model strategies are compared with fixed recipient weights and charged learning costs. Negative transfer detection and retirement thresholds pass controlled tests. Any corrective execution is bounded and can be disabled for isolation of retrieval effects. |
 | P2 | Confirmatory experiment and reports | High, 5–9 days plus compute | Run the preregistered paired experiments, reconcile trial counts and usage, publish confidence intervals and errors, and apply the claim gates in the protocol. |
 
-This phase delivers the P0 benchmark foundation. The next development gate is calibration on validation data and registration of the expanded final holdout. The research implementation begins with verified extraction and SQLite exposures after that gate. Keep UI work to a Typer CLI and Rich progress during this phase.
+The benchmark, scoped execution, strategy capture, paired runner, reliability store and inspectable selection modes are implemented. The primary work now is evidence collection, effect estimation and eventual independent evaluation. The CLI is the current interface.
 
 ## Risks and controls
 
@@ -27,4 +27,13 @@ This phase delivers the P0 benchmark foundation. The next development gate is ca
 
 ## Calibration and prototype status
 
-The [calibration report](BASELINE_CALIBRATION_REPORT.md) records completion of the validation screen and local confirmatory registration. The 1.7B profiles did not clear the success gate, and both 4B loads crossed the swap guard. The [strategy prototype](STRATEGY_LEARNING_REPORT.md) validated capture, persistence across processes and lexical reuse on validation fixtures. Final recipient qualification, independent holdout custody and broader learning exposures precede the Bayesian and cost-aware experiments.
+The local calibration and persistent strategy prototype are complete. The original Groq v1 decision remains a failure. Its latest profile verified 30/36 and missed both the accuracy ceiling and Python family gate. The V2 study is prospectively registered with separate capability, fit and evaluation fixtures and new endpoints for effectiveness and efficiency. [Calibration report](BASELINE_CALIBRATION_REPORT.md) · [Strategy prototype](STRATEGY_LEARNING_REPORT.md) · [V1 findings](CSV_JSON_FAILURE_ANALYSIS.md) · [V2 protocol](EXPERIMENTAL_PROTOCOL_V2.md)
+
+| Stage | Status | Remaining gate |
+| --- | --- | --- |
+| Python fixture visibility | V4 supplies the source to every arm as quoted public data. Scripted regression replays the six historical failure shapes. | Keep source handling and scorer fixed in all V2 stages. |
+| V2 capability | Qwen verified all 36 fresh fixtures with complete usage and zero truncations. | Applies only to the registered V2 study. |
+| Scoped reliability and cost ranking | SQLite provenance, paired posteriors, uncertainty, reversible suppression and inspection commands pass deterministic tests. | Live weighted activation depends on sufficient discordant fit evidence. |
+| V2 fit and comparative evaluation | All 36 complete fit triplets were imported. The two weighted modes abstained on every evaluation fixture, so the registered gate blocked the live five-arm comparison. | Review a separately registered efficiency design capable of handling high concordance, or collect eligible directional evidence before another weighted comparison. |
+| Transfer | Exploratory stage requires a separately registered donor and recipient design. | Sufficient eligible live evidence and primary evaluation completion. |
+| Confirmatory evaluation | Dataset commitment exists and custody remains pending. | Independent custody, evaluator review, policy and model lock, and preregistered confirmatory execution. |

@@ -8,7 +8,7 @@ import re
 import sqlite3
 
 from .diagnostics import ACTION_ERRORS, BUDGET_FAILURES, INFRA_FAILURES, diagnose
-from .strategies import EXTRACTOR, RECIPES, Recipe, extract, words
+from .strategies import EXTRACTOR, RECIPES, Recipe, extract, relevance
 from .tasks import Task, digest, json_text
 
 SCHEMA_VERSION = 1
@@ -57,7 +57,7 @@ def model_identity(provider: str, model: str, revision: str | None) -> str:
 
 
 def strategy_identity(provider: str, model: str, revision: str | None, profile: str) -> str:
-    if profile == "text-code":
+    if profile in {"text-code", "text-code-v2", "text-code-v3", "text-code-v4"}:
         return "model-sha256:" + digest(json_text([provider, model, revision, profile]).encode())
     return model_identity(provider, model, revision)
 
@@ -212,7 +212,6 @@ class StrategyStore:
 
     def search(self, query: str, *, family: str | None = None, model: str | None = None,
                excluded_task: str | None = None, template: str | None = None) -> list[Recipe]:
-        terms = words(query)
         matches = self.db.execute(
             """SELECT DISTINCT s.recipe_key FROM strategy s JOIN evidence e ON e.strategy_id=s.id
                JOIN execution x ON x.id=e.execution_id
@@ -225,8 +224,6 @@ class StrategyStore:
             recipe = RECIPES.get(row[0])
             if recipe is None or (template is not None and recipe.key not in {template, f"{family}_bare_answer"}):
                 continue
-            vocabulary = words(f"{recipe.family} {recipe.description} {recipe.applicability}")
-            overlap = terms & vocabulary
-            if overlap:
-                ranked.append((len(overlap) / len(terms | vocabulary), recipe))
+            if similarity := relevance(query, recipe):
+                ranked.append((similarity, recipe))
         return [recipe for _, recipe in sorted(ranked, key=lambda item: (-item[0], item[1].id))]

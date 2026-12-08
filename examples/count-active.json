@@ -1,0 +1,11 @@
+{
+  "operation": "json_count",
+  "data": {
+    "items": [
+      {"active": true},
+      {"active": false},
+      {"active": true},
+      {"active": true}
+    ]
+  }
+}

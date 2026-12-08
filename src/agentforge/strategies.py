@@ -71,3 +71,9 @@ def extract(task: Task, verified_success: bool, diagnosis: Diagnosis) -> Recipe 
 
 def words(text: str) -> set[str]:
     return set(re.findall(r"[a-z][a-z0-9]+", text.lower()))
+
+
+def relevance(query: str, recipe: Recipe) -> float:
+    terms = words(query)
+    vocabulary = words(f"{recipe.family} {recipe.description} {recipe.applicability}")
+    return len(terms & vocabulary) / len(terms | vocabulary) if terms and vocabulary else 0.0

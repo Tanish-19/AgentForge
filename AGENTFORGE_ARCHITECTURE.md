@@ -55,3 +55,7 @@ The [experimental protocol](BENCHMARK_PROTOCOL.md) defines comparison arms, cont
 ## Operational memory prototype
 
 The [strategy learning report](STRATEGY_LEARNING_REPORT.md) documents the implemented SQLite schema, bounded outcome projection and lexical retrieval. The current extractor selects reviewed catalog procedures and records whether a verified source supports each candidate. Validation demonstrations use a separate database, and research memory writes use learning tasks. Bayesian scoring, cost-aware selection and transfer remain the next-phase design above.
+
+## Paired utility and correctness protection
+
+The efficiency study adds a continuous paired utility estimator beside the existing directional accuracy posterior. It reads the frozen recipient-specific evidence and charges measured model use plus declared acquisition overhead. The policy can choose an answer-free hint or abstain. Accuracy loss is bounded separately and can veto a favorable cost signal. Evidence and suppression remain auditable by recipient, strategy and task family. A read-only frozen policy is evaluated on previously unused V2 fixtures, while a separate recipient cohort receives donor recipes without donor posteriors. The runner exports physical and logical execution accounting, JSON and static HTML. [Utility design](BAYESIAN_UTILITY_DESIGN.md) · [Registered efficiency and transfer protocol](EFFICIENCY_EVALUATION_PROTOCOL.md)

@@ -110,7 +110,9 @@ def combine_runs(runs: list[tuple[dict, list[dict]]]) -> dict:
     by_seed = defaultdict(list)
     seen = set()
     for manifest, rows in runs:
+        optional = ("selection_policy", "reliability_cohort", "reliability_snapshot_sha256")
         if (manifest.get("execution_profile", "legacy") != first.get("execution_profile", "legacy")
+                or any(manifest.get(key) != first.get(key) for key in optional)
                 or any(manifest[key] != first[key] for key in common_fields)):
             raise ValueError("Runs differ in model, data, budget or execution profile")
         if [row["task_id"] for row in rows] != manifest["task_ids"]:

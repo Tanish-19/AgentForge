@@ -54,13 +54,20 @@ class ModelProfile:
             raise ValueError("Unsupported completion token parameter")
         return cls(provider, model, endpoint.rstrip("/"), revision, output_parameter, send_seed)
 
-    def metadata(self) -> dict:
+    def reasoning_effort(self, profile: str = "legacy") -> str | None:
+        if self.provider == "ollama":
+            return "none"
+        if self.provider == "groq":
+            return "none" if self.model == "qwen/qwen3.8-27b" and profile in {"text-code-v2", "text-code-v3", "text-code-v4"} else "low"
+        return None
+
+    def metadata(self, *, profile: str = "legacy") -> dict:
         if self.provider != "ollama":
             metadata = {"revision": self.revision, "api_host": urlsplit(self.endpoint).netloc,
                         "endpoint_fingerprint": endpoint_fingerprint(self.endpoint)}
             if self.provider == "groq":
                 metadata.update({"plan": "free_attested", "authorized_spend_usd": 0,
-                                 "reasoning_effort": "low", "retry_policy": RETRY_POLICY,
+                                 "reasoning_effort": self.reasoning_effort(profile), "retry_policy": RETRY_POLICY,
                                  "tool_schema": "task-answer-types-v1"})
             return metadata
         origin = self.endpoint.removesuffix("/v1")
@@ -76,7 +83,7 @@ class ModelProfile:
             raise ValueError("Ollama model digest differs from --model-revision")
         return {"digest": digest, "server_version": version, "details": match.get("details")}
 
-    def client(self, seed: int, *, allow_external: bool = False) -> tuple[OpenAIModel, str]:
+    def client(self, seed: int, *, allow_external: bool = False, profile: str = "legacy") -> tuple[OpenAIModel, str]:
         if self.provider != "ollama" and not allow_external:
             raise ValueError("External inference requires explicit approval and --allow-external")
         if self.provider == "groq":
@@ -89,9 +96,10 @@ class ModelProfile:
             raise ValueError("Set AGENTFORGE_API_KEY (or OPENAI_API_KEY for OpenAI)")
         if key and any(key in value for value in (self.model, self.endpoint, self.revision or "")):
             raise ValueError("Model configuration contains the API credential")
-        options = {"reasoning_effort": "none"} if self.provider == "ollama" else {}
+        effort = self.reasoning_effort(profile)
+        options = {"reasoning_effort": effort} if effort is not None else {}
         if self.provider == "groq":
-            options.update(reasoning_effort="low", extra_body={"service_tier": "on_demand"})
+            options.update(extra_body={"service_tier": "on_demand"})
         if self.send_seed:
             options["seed"] = seed
         from openai import DefaultHttpxClient

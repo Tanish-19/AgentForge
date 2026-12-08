@@ -13,6 +13,7 @@ from .tasks import Task
 from .groq_free import PACING_POLICY, RETRY_POLICY
 
 PLAN = "pilot-36-v1"
+PROFILES = frozenset({"calibrated", "text-code", "text-code-v2", "text-code-v3"})
 PILOT_SEAL = "79b8382c7446d0788568f6dd619acf1ecbe1389b1119867066c230deba8b3f4d"
 CONTEXT_REQUIRED = 2048
 
@@ -62,9 +63,9 @@ def verify_run(path: Path, tasks: list[Task], *, recipient: dict, model_seed: in
                 "execution_profile": "calibrated", "upstream_commit": BASELINE_COMMIT,
                 "runner_sha256": source_digest("runner.py"), "budget_sha256": source_digest("budget.py"),
                 "verifier_sha256": source_digest("verifiers.py"), **recipient}
-    if expected["execution_profile"] not in {"calibrated", "text-code"}:
+    if expected["execution_profile"] not in PROFILES:
         raise ValueError("Unsupported qualification execution profile")
-    if expected["execution_profile"] == "text-code":
+    if expected["execution_profile"] != "calibrated":
         expected["code_execution_sha256"] = source_digest("guarded_python.py")
     ids = [task.id for task in sample(tasks)]
     decision = assess(rows, ids, local_context=run.get("local_context"))
