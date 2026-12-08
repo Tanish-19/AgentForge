@@ -1,0 +1,9 @@
+# Live exposure evidence gate
+
+This rule is recorded before the first Groq exposure. It applies to fitting or updating a strategy's reliability or cost score, not to model qualification. The registered qualification gate and candidate order are unchanged.
+
+The unit is a distinct validation fixture with complete plain, similarity and irrelevant-control arms, from the same qualified recipient, evidence snapshot and budget. Use only actual live outcomes. Retain exposure rows with infrastructure, budget or missing-usage issues in the audit trail, but do not use those blocks to fit an effect or cost. Require observed responses to both supplied hints. Control hint length is matched in UTF-8 bytes in this pilot, with actual token differences reported.
+
+For each strategy, recipient and task-family stratum, require at least six eligible paired fixtures spanning the three dataset seeds. A six-fixture stratum is a prototype fitting floor and cannot establish generalization. For reliability against a comparison arm, count discordant gains and losses separately from concordance. A directional action such as suppression additionally requires at least four discordant fixtures and posterior probability of harm of at least 0.95 under the prespecified symmetric Beta(1,1) prior on the loss share among discordant outcomes. An undirected or low-support stratum abstains. Report the eligible denominator and uncertainty. This conditional loss share is not an absolute probability of harm in production.
+
+Start paired cost estimation only with complete measured usage in the same stratum. Include duplicate context and failed-task model work as consumed tokens. No serving policy changes on the basis of one outcome, a scripted run or discovery data. If the pilot yields no eligible strata, record the gate failure instead of fitting or publishing ranks. The confirmatory dataset is outside this development stage.

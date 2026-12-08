@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agentforge-bench"
+version = "0.1.0"
+description = "Benchmark foundation for reliability-weighted and cost-aware agent experience learning"
+requires-python = ">=3.11"
+dependencies = ["smolagents[openai]==1.27.0.dev0", "typer>=0.16,<1", "rich>=13.9,<16"]
+
+[project.optional-dependencies]
+test = ["pytest>=8,<10"]
+
+[project.scripts]
+agentforge = "agentforge.cli:app"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.uv.sources]
+smolagents = { path = "smolagents", editable = true }

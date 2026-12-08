@@ -1,0 +1,48 @@
+# AgentForge experimental protocol v1
+
+**Registration status** Local protocol written before comparative experiments. The frozen pilot is a reproducible development artifact. Final confirmatory manifests, model revisions, arm configurations and analysis code will be hashed and registered before held-out inference starts. The pilot is available to developers and cannot serve as a secret confirmatory test.
+
+## Questions and hypotheses
+
+1. **Primary.** Reliability-weighted and cost-aware retrieval reduces total measured tokens per verified success compared with similarity retrieval on unseen tasks, while preserving objective success probability within a predeclared margin.
+2. **Mechanism.** Reliability weighting improves success or reduces losses relative to similarity alone. Cost-aware ranking then improves efficiency relative to reliability-only ranking. Compare matched-context random retrieval to estimate the effect of adding context alone.
+3. **Cross-model transfer.** A frozen strategy snapshot built by a preselected stronger donor improves small-model success relative to a same-model snapshot, and improves efficiency or success relative to stock small-model smolagents after charging donor costs. Treat negative transfer and additional cost as reportable outcomes.
+
+## Arms and controls
+
+| ID | Configuration | Controlled contrast |
+| --- | --- | --- |
+| A0 | Pinned stock smolagents, no persistent memory | Shared tools, prompts and outer metering as required for a fair comparison |
+| A1 | Similarity retrieval | Same verified strategy pool and filters as A3/A4 |
+| A2 | Random or shuffled eligible retrieval | Same number of slots and matched input-context token distribution as A1; random selection seeded independently |
+| A3 | Relevance and Bayesian reliability | Same candidate pool and approximate cost budget for context as A4 |
+| A4 | Relevance, reliability and execution cost | Primary comparison to A1, secondary comparisons to A0/A3 |
+| A5 | Frozen same-model memory | Build once on learning data. Use the same sealed snapshot without outcome updates or reference feedback in all evaluation runs. A1–A4 also read their sealed inputs in the confirmatory track. Compare a separately declared sequential-learning track to isolate the effect of updates. |
+| A6 | Frozen stronger-donor snapshot and small recipient | Match donor task IDs, extraction policy, strategy schemas and retrieval caps with A5. Report both equal-learning-exposure and equal-learning-budget contrasts if available. |
+
+Hold the recipient revision, prompt and tool schemas, executor, context, decoding settings, stop rules and task order constant across paired arms. Use one preselected upstream SHA and shared limits on action, request, tool, time and output tokens. Use measured provider input/output usage when available and log actual attempts, including failures. Specify tokenizer or provider preflight rules before the confirmatory run. Disclose admission estimates and overrun counts. Provider request retries are disabled unless enabled under the same explicit policy in all arms. Pair task instances and model seeds, randomize or counterbalance arm dispatch order within blocks, and log cold/warm model state. Judge outputs with deterministic, versioned code blind to arm and model. Receipt of post-hoc verification provides no evaluation-time agent feedback. Freeze each policy and strategy snapshot before scoring.
+
+## Dataset and schedule
+
+- **Development pilot.** [Pilot v1](benchmarks/pilot-v1/manifest.json) contains 216 synthetic tasks across six families and three dataset seeds `101, 203, 307`. Each split has six exclusive templates and 72 instances. Primary parameters have split-specific bands. The CLI verifies SHA-256 at both manifest and shard levels and requires the published digest and entire split for held-out runs.
+- **Confirmatory release.** Expand before registration to at least four independent holdout templates per family and ten unseen instances per template, for at least 240 tasks. Cover six families, three independently seeded task blocks, and recipient model seeds `11, 23, 47`. Balance family/template coverage and seed blocks. Record generator/verifier digests, model snapshots, order and eligibility before unlocking the release. The development pilot does not count toward this sample. Verify power or precision on validation-only pilot data. Increase the sample or designate results exploratory if the planned paired interval lacks precision for the target effect.
+- Train or extract strategies only on learning data. Select hyperparameters, strategy filters and exclusions on validation data. Use disjoint template IDs and different parameter regimes; reject exact duplicates and document prompt/fixture near-duplicate review. Include a separate family-transfer slice as soon as enough independent families are available. Keep the final holdout seed, labels, templates and evaluator under evaluator control until release. The local pilot is hashed for integrity; the repository makes it reconstructable.
+- Use one first-exposure test and a separate repeated-task analysis with documented exposure. Allow a separately registered chronological track with verified feedback, new future windows and per-window sealed snapshots. Report the two tracks separately. Never rewrite held-out tasks or remove difficult cases after results are seen. Log infrastructure outages, retain scheduled trial IDs and predeclare any full-block restart before scores are revealed.
+
+## Outcomes and analysis
+
+**Primary endpoint** is `(learning_tokens + evaluation_tokens) / verified_evaluation_successes` over the full scheduled campaign. The learning phase includes donor generation, extraction, verification involving models, indexing or embedding model calls, calibration and any reflection model. The evaluation phase includes failed attempts, retrieval model calls and expanded context, reflection, fallback and corrections. Report the two phases separately and combined. Record a zero-token offline verifier separately in elapsed time. Report a fixed evaluation-horizon total and labeled amortization curves. For donor transfer report tokens by model, wall time and API spend or hardware profile because token units and costs differ by model. Missing usage keeps complete-token outcomes undefined, with coverage and measured subtotals shown. Zero successes make the efficiency ratio undefined; an arm with zero successes fails the acceptance gate.
+
+Secondary outcomes are strict task success, objectively correct fallback sensitivity, p50/p95 latency, model calls, tool calls, retries, overrun/infra failure rates, repeated failures, family outcomes and memory overhead. Use the paired gain/loss table for negative transfer. Report `P(baseline succeeds, augmented fails)`, the reverse gain rate and net difference. Compare A6 to A5 and A0 under the same small recipient. Report family and model slices and uncertainty, with low-support slices marked exploratory.
+
+For the confirmatory comparisons, pair results by task and recipient seed across arms. Use a family-stratified template-cluster bootstrap with 10,000 replicates and fixed analysis seed `90210`. Sample template blocks within family and retain paired task/seed outcomes, including failures. Report absolute success differences and efficiency ratios with percentile 95% intervals. Recompute efficiency with all failed-run spend and a fixed observed learning cost per snapshot, or resample paired learning campaigns where repeated and include the resulting sensitivity. Disclose undefined bootstrap replicates and withhold an efficiency claim if it cannot be estimated. Treat recipient seeds as repeated measurements and report seed-specific estimates plus sensitivity to discarding any one seed. No case becomes independent merely because the model was rerun. Report descriptive Wilson intervals for single-run success only. [NIST proportion intervals](https://www.itl.nist.gov/div898/handbook/prc/section2/prc241.htm)
+
+## Acceptance gates
+
+- **Instrumentation ready** requires deterministic fixture regeneration, split/hash checks, positive and negative verifier fixtures, isolation tests that inspect outgoing prompts, correct token provenance, matched budget enforcement including fallback, and a live local baseline with traceable counts.
+- **Primary claim** requires A4 versus A1 combined tokens per success at most 0.90 of A1, with the upper 95% ratio bound below 1.0 and the lower 95% bound for paired success difference above −5 percentage points. Require complete measured token coverage for this claim. Publish the comparator settings and negative transfer count even if the gate is missed.
+- **Transfer claim** requires a positive paired success difference versus A5 with lower 95% bound above zero. Show A0 outcomes and donor cost separately. Describe efficiency gains only when the primary cost definition supports them. A 0.6B smoke, a repeated-task gain and aggregate retrieval counts provide no evidence of unseen transfer. Label secondary mechanism tests exploratory unless the preregistered final amendment specifies an ordered testing procedure before the test is opened.
+
+## Local registration update
+
+The [confirmatory-v1 commitment](benchmarks/confirmatory-v1.registration.json) seals 240 separate fixtures and labels locally. Family totals are balanced. Seed blocks contain 96, 72 and 72 tasks, so use the recorded block sizes when checking precision. Independent custody, evaluator review and final model/arm lock are still required. The [isolated validation demonstration](STRATEGY_LEARNING_REPORT.md) does not contribute evidence or strategies to the confirmatory campaign.

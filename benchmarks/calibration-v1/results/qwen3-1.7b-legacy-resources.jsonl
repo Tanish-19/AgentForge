@@ -1,0 +1,5 @@
+{"free_percent": 41, "swap_used_mib": 5152.12, "swapouts_pages": 6286295, "resident_models": []}
+{"free_percent": 41, "swap_used_mib": 5152.12, "swapouts_pages": 6286295, "resident_models": []}
+{"free_percent": 34, "swap_used_mib": 5152.12, "swapouts_pages": 6286295, "resident_models": []}
+{"free_percent": 32, "swap_used_mib": 5152.12, "swapouts_pages": 6286295, "resident_models": []}
+{"free_percent": 19, "swap_used_mib": 5747.94, "swapouts_pages": 6324467, "resident_models": [{"name": "qwen3:1.7b", "model": "qwen3:1.7b", "size": 1451533270, "digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7", "details": {"parent_model": "", "format": "gguf", "family": "qwen3", "families": ["qwen3"], "parameter_size": "2.0B", "quantization_level": "Q4_K_M"}, "expires_at": "2026-12-07T20:04:39.860143+05:30", "size_vram": 1451533270, "context_length": 4096, "runner": "llamacpp"}]}

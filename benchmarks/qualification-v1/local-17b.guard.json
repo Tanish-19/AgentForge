@@ -1,0 +1,850 @@
+{
+  "samples": [
+    {
+      "free_percent": 50,
+      "swap_used_mib": 5499.88,
+      "swapout_mib": 101209.03125,
+      "resident_models": []
+    },
+    {
+      "free_percent": 50,
+      "swap_used_mib": 5499.88,
+      "swapout_mib": 101209.03125,
+      "resident_models": []
+    },
+    {
+      "free_percent": 49,
+      "swap_used_mib": 5499.88,
+      "swapout_mib": 101209.03125,
+      "resident_models": []
+    },
+    {
+      "free_percent": 44,
+      "swap_used_mib": 5499.88,
+      "swapout_mib": 101209.03125,
+      "resident_models": []
+    },
+    {
+      "free_percent": 24,
+      "swap_used_mib": 5543.38,
+      "swapout_mib": 101252.53125,
+      "resident_models": []
+    },
+    {
+      "free_percent": 24,
+      "swap_used_mib": 5543.38,
+      "swapout_mib": 101252.53125,
+      "resident_models": [
+        {
+          "name": "qwen3:1.7b",
+          "digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+          "size": 1106750995,
+          "size_vram": 1106750995,
+          "context_length": 2048
+        }
+      ]
+    },
+    {
+      "free_percent": 22,
+      "swap_used_mib": 5741.12,
+      "swapout_mib": 101450.28125,
+      "resident_models": [
+        {
+          "name": "qwen3:1.7b",
+          "digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+          "size": 1106750995,
+          "size_vram": 1106750995,
+          "context_length": 2048
+        }
+      ]
+    },
+    {
+      "free_percent": 21,
+      "swap_used_mib": 5748.0,
+      "swapout_mib": 101474.78125,
+      "resident_models": [
+        {
+          "name": "qwen3:1.7b",
+          "digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+          "size": 1106750995,
+          "size_vram": 1106750995,
+          "context_length": 2048
+        }
+      ]
+    },
+    {
+      "free_percent": 24,
+      "swap_used_mib": 5811.0,
+      "swapout_mib": 101520.15625,
+      "resident_models": [
+        {
+          "name": "qwen3:1.7b",
+          "digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+          "size": 1106750995,
+          "size_vram": 1106750995,
+          "context_length": 2048
+        }
+      ]
+    },
+    {
+      "free_percent": 28,
+      "swap_used_mib": 5811.0,
+      "swapout_mib": 101520.15625,
+      "resident_models": [
+        {
+          "name": "qwen3:1.7b",
+          "digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+          "size": 1106750995,
+          "size_vram": 1106750995,
+          "context_length": 2048
+        }
+      ]
+    },
+    {
+      "free_percent": 28,
+      "swap_used_mib": 5811.0,
+      "swapout_mib": 101520.15625,
+      "resident_models": [
+        {
+          "name": "qwen3:1.7b",
+          "digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+          "size": 1106750995,
+          "size_vram": 1106750995,
+          "context_length": 2048
+        }
+      ]
+    },
+    {
+      "free_percent": 28,
+      "swap_used_mib": 5811.0,
+      "swapout_mib": 101520.15625,
+      "resident_models": [
+        {
+          "name": "qwen3:1.7b",
+          "digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+          "size": 1106750995,
+          "size_vram": 1106750995,
+          "context_length": 2048
+        }
+      ]
+    },
+    {
+      "free_percent": 28,
+      "swap_used_mib": 5803.0,
+      "swapout_mib": 101520.15625,
+      "resident_models": [
+        {
+          "name": "qwen3:1.7b",
+          "digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+          "size": 1106750995,
+          "size_vram": 1106750995,
+          "context_length": 2048
+        }
+      ]
+    },
+    {
+      "free_percent": 29,
+      "swap_used_mib": 5803.0,
+      "swapout_mib": 101520.15625,
+      "resident_models": [
+        {
+          "name": "qwen3:1.7b",
+          "digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+          "size": 1106750995,
+          "size_vram": 1106750995,
+          "context_length": 2048
+        }
+      ]
+    },
+    {
+      "free_percent": 29,
+      "swap_used_mib": 5803.0,
+      "swapout_mib": 101520.15625,
+      "resident_models": [
+        {
+          "name": "qwen3:1.7b",
+          "digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+          "size": 1106750995,
+          "size_vram": 1106750995,
+          "context_length": 2048
+        }
+      ]
+    },
+    {
+      "free_percent": 30,
+      "swap_used_mib": 5803.0,
+      "swapout_mib": 101520.15625,
+      "resident_models": [
+        {
+          "name": "qwen3:1.7b",
+          "digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+          "size": 1106750995,
+          "size_vram": 1106750995,
+          "context_length": 2048
+        }
+      ]
+    },
+    {
+      "free_percent": 29,
+      "swap_used_mib": 5763.0,
+      "swapout_mib": 101520.15625,
+      "resident_models": [
+        {
+          "name": "qwen3:1.7b",
+          "digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+          "size": 1106750995,
+          "size_vram": 1106750995,
+          "context_length": 2048
+        }
+      ]
+    },
+    {
+      "free_percent": 28,
+      "swap_used_mib": 5755.0,
+      "swapout_mib": 101520.15625,
+      "resident_models": [
+        {
+          "name": "qwen3:1.7b",
+          "digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+          "size": 1106750995,
+          "size_vram": 1106750995,
+          "context_length": 2048
+        }
+      ]
+    },
+    {
+      "free_percent": 28,
+      "swap_used_mib": 5755.0,
+      "swapout_mib": 101520.15625,
+      "resident_models": [
+        {
+          "name": "qwen3:1.7b",
+          "digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+          "size": 1106750995,
+          "size_vram": 1106750995,
+          "context_length": 2048
+        }
+      ]
+    },
+    {
+      "free_percent": 29,
+      "swap_used_mib": 5747.0,
+      "swapout_mib": 101520.15625,
+      "resident_models": [
+        {
+          "name": "qwen3:1.7b",
+          "digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+          "size": 1106750995,
+          "size_vram": 1106750995,
+          "context_length": 2048
+        }
+      ]
+    },
+    {
+      "free_percent": 29,
+      "swap_used_mib": 5747.0,
+      "swapout_mib": 101520.15625,
+      "resident_models": [
+        {
+          "name": "qwen3:1.7b",
+          "digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+          "size": 1106750995,
+          "size_vram": 1106750995,
+          "context_length": 2048
+        }
+      ]
+    },
+    {
+      "free_percent": 29,
+      "swap_used_mib": 5747.0,
+      "swapout_mib": 101520.15625,
+      "resident_models": [
+        {
+          "name": "qwen3:1.7b",
+          "digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+          "size": 1106750995,
+          "size_vram": 1106750995,
+          "context_length": 2048
+        }
+      ]
+    },
+    {
+      "free_percent": 29,
+      "swap_used_mib": 5747.0,
+      "swapout_mib": 101520.15625,
+      "resident_models": [
+        {
+          "name": "qwen3:1.7b",
+          "digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+          "size": 1106750995,
+          "size_vram": 1106750995,
+          "context_length": 2048
+        }
+      ]
+    },
+    {
+      "free_percent": 29,
+      "swap_used_mib": 5747.0,
+      "swapout_mib": 101520.15625,
+      "resident_models": [
+        {
+          "name": "qwen3:1.7b",
+          "digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+          "size": 1106750995,
+          "size_vram": 1106750995,
+          "context_length": 2048
+        }
+      ]
+    },
+    {
+      "free_percent": 29,
+      "swap_used_mib": 5747.0,
+      "swapout_mib": 101520.15625,
+      "resident_models": [
+        {
+          "name": "qwen3:1.7b",
+          "digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+          "size": 1106750995,
+          "size_vram": 1106750995,
+          "context_length": 2048
+        }
+      ]
+    },
+    {
+      "free_percent": 29,
+      "swap_used_mib": 5747.0,
+      "swapout_mib": 101520.15625,
+      "resident_models": [
+        {
+          "name": "qwen3:1.7b",
+          "digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+          "size": 1106750995,
+          "size_vram": 1106750995,
+          "context_length": 2048
+        }
+      ]
+    },
+    {
+      "free_percent": 29,
+      "swap_used_mib": 5747.0,
+      "swapout_mib": 101520.15625,
+      "resident_models": [
+        {
+          "name": "qwen3:1.7b",
+          "digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+          "size": 1106750995,
+          "size_vram": 1106750995,
+          "context_length": 2048
+        }
+      ]
+    },
+    {
+      "free_percent": 30,
+      "swap_used_mib": 5747.0,
+      "swapout_mib": 101520.15625,
+      "resident_models": [
+        {
+          "name": "qwen3:1.7b",
+          "digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+          "size": 1106750995,
+          "size_vram": 1106750995,
+          "context_length": 2048
+        }
+      ]
+    },
+    {
+      "free_percent": 31,
+      "swap_used_mib": 5747.0,
+      "swapout_mib": 101520.15625,
+      "resident_models": [
+        {
+          "name": "qwen3:1.7b",
+          "digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+          "size": 1106750995,
+          "size_vram": 1106750995,
+          "context_length": 2048
+        }
+      ]
+    },
+    {
+      "free_percent": 31,
+      "swap_used_mib": 5747.0,
+      "swapout_mib": 101520.15625,
+      "resident_models": [
+        {
+          "name": "qwen3:1.7b",
+          "digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+          "size": 1106750995,
+          "size_vram": 1106750995,
+          "context_length": 2048
+        }
+      ]
+    },
+    {
+      "free_percent": 31,
+      "swap_used_mib": 5747.0,
+      "swapout_mib": 101520.15625,
+      "resident_models": [
+        {
+          "name": "qwen3:1.7b",
+          "digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+          "size": 1106750995,
+          "size_vram": 1106750995,
+          "context_length": 2048
+        }
+      ]
+    },
+    {
+      "free_percent": 31,
+      "swap_used_mib": 5747.0,
+      "swapout_mib": 101520.15625,
+      "resident_models": [
+        {
+          "name": "qwen3:1.7b",
+          "digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+          "size": 1106750995,
+          "size_vram": 1106750995,
+          "context_length": 2048
+        }
+      ]
+    },
+    {
+      "free_percent": 31,
+      "swap_used_mib": 5747.0,
+      "swapout_mib": 101520.15625,
+      "resident_models": [
+        {
+          "name": "qwen3:1.7b",
+          "digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+          "size": 1106750995,
+          "size_vram": 1106750995,
+          "context_length": 2048
+        }
+      ]
+    },
+    {
+      "free_percent": 31,
+      "swap_used_mib": 5747.0,
+      "swapout_mib": 101520.15625,
+      "resident_models": [
+        {
+          "name": "qwen3:1.7b",
+          "digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+          "size": 1106750995,
+          "size_vram": 1106750995,
+          "context_length": 2048
+        }
+      ]
+    },
+    {
+      "free_percent": 31,
+      "swap_used_mib": 5747.0,
+      "swapout_mib": 101520.15625,
+      "resident_models": [
+        {
+          "name": "qwen3:1.7b",
+          "digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+          "size": 1106750995,
+          "size_vram": 1106750995,
+          "context_length": 2048
+        }
+      ]
+    },
+    {
+      "free_percent": 31,
+      "swap_used_mib": 5747.0,
+      "swapout_mib": 101520.15625,
+      "resident_models": [
+        {
+          "name": "qwen3:1.7b",
+          "digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+          "size": 1106750995,
+          "size_vram": 1106750995,
+          "context_length": 2048
+        }
+      ]
+    },
+    {
+      "free_percent": 30,
+      "swap_used_mib": 5747.0,
+      "swapout_mib": 101520.15625,
+      "resident_models": [
+        {
+          "name": "qwen3:1.7b",
+          "digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+          "size": 1106750995,
+          "size_vram": 1106750995,
+          "context_length": 2048
+        }
+      ]
+    },
+    {
+      "free_percent": 30,
+      "swap_used_mib": 5747.0,
+      "swapout_mib": 101520.15625,
+      "resident_models": [
+        {
+          "name": "qwen3:1.7b",
+          "digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+          "size": 1106750995,
+          "size_vram": 1106750995,
+          "context_length": 2048
+        }
+      ]
+    },
+    {
+      "free_percent": 30,
+      "swap_used_mib": 5747.0,
+      "swapout_mib": 101520.15625,
+      "resident_models": [
+        {
+          "name": "qwen3:1.7b",
+          "digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+          "size": 1106750995,
+          "size_vram": 1106750995,
+          "context_length": 2048
+        }
+      ]
+    },
+    {
+      "free_percent": 31,
+      "swap_used_mib": 5747.0,
+      "swapout_mib": 101520.15625,
+      "resident_models": [
+        {
+          "name": "qwen3:1.7b",
+          "digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+          "size": 1106750995,
+          "size_vram": 1106750995,
+          "context_length": 2048
+        }
+      ]
+    },
+    {
+      "free_percent": 30,
+      "swap_used_mib": 5747.0,
+      "swapout_mib": 101520.15625,
+      "resident_models": [
+        {
+          "name": "qwen3:1.7b",
+          "digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+          "size": 1106750995,
+          "size_vram": 1106750995,
+          "context_length": 2048
+        }
+      ]
+    },
+    {
+      "free_percent": 30,
+      "swap_used_mib": 5747.0,
+      "swapout_mib": 101520.15625,
+      "resident_models": [
+        {
+          "name": "qwen3:1.7b",
+          "digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+          "size": 1106750995,
+          "size_vram": 1106750995,
+          "context_length": 2048
+        }
+      ]
+    },
+    {
+      "free_percent": 30,
+      "swap_used_mib": 5747.0,
+      "swapout_mib": 101520.15625,
+      "resident_models": [
+        {
+          "name": "qwen3:1.7b",
+          "digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+          "size": 1106750995,
+          "size_vram": 1106750995,
+          "context_length": 2048
+        }
+      ]
+    },
+    {
+      "free_percent": 30,
+      "swap_used_mib": 5723.0,
+      "swapout_mib": 101520.15625,
+      "resident_models": [
+        {
+          "name": "qwen3:1.7b",
+          "digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+          "size": 1106750995,
+          "size_vram": 1106750995,
+          "context_length": 2048
+        }
+      ]
+    },
+    {
+      "free_percent": 29,
+      "swap_used_mib": 5723.0,
+      "swapout_mib": 101520.15625,
+      "resident_models": [
+        {
+          "name": "qwen3:1.7b",
+          "digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+          "size": 1106750995,
+          "size_vram": 1106750995,
+          "context_length": 2048
+        }
+      ]
+    },
+    {
+      "free_percent": 22,
+      "swap_used_mib": 5723.0,
+      "swapout_mib": 101520.15625,
+      "resident_models": [
+        {
+          "name": "qwen3:1.7b",
+          "digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+          "size": 1106750995,
+          "size_vram": 1106750995,
+          "context_length": 2048
+        }
+      ]
+    },
+    {
+      "free_percent": 21,
+      "swap_used_mib": 5789.31,
+      "swapout_mib": 101594.46875,
+      "resident_models": [
+        {
+          "name": "qwen3:1.7b",
+          "digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+          "size": 1106750995,
+          "size_vram": 1106750995,
+          "context_length": 2048
+        }
+      ]
+    },
+    {
+      "free_percent": 24,
+      "swap_used_mib": 5789.31,
+      "swapout_mib": 101594.46875,
+      "resident_models": [
+        {
+          "name": "qwen3:1.7b",
+          "digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+          "size": 1106750995,
+          "size_vram": 1106750995,
+          "context_length": 2048
+        }
+      ]
+    },
+    {
+      "free_percent": 27,
+      "swap_used_mib": 5789.31,
+      "swapout_mib": 101594.46875,
+      "resident_models": [
+        {
+          "name": "qwen3:1.7b",
+          "digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+          "size": 1106750995,
+          "size_vram": 1106750995,
+          "context_length": 2048
+        }
+      ]
+    },
+    {
+      "free_percent": 27,
+      "swap_used_mib": 5789.31,
+      "swapout_mib": 101594.46875,
+      "resident_models": [
+        {
+          "name": "qwen3:1.7b",
+          "digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+          "size": 1106750995,
+          "size_vram": 1106750995,
+          "context_length": 2048
+        }
+      ]
+    },
+    {
+      "free_percent": 27,
+      "swap_used_mib": 5789.31,
+      "swapout_mib": 101594.46875,
+      "resident_models": [
+        {
+          "name": "qwen3:1.7b",
+          "digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+          "size": 1106750995,
+          "size_vram": 1106750995,
+          "context_length": 2048
+        }
+      ]
+    },
+    {
+      "free_percent": 28,
+      "swap_used_mib": 5789.31,
+      "swapout_mib": 101594.46875,
+      "resident_models": [
+        {
+          "name": "qwen3:1.7b",
+          "digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+          "size": 1106750995,
+          "size_vram": 1106750995,
+          "context_length": 2048
+        }
+      ]
+    },
+    {
+      "free_percent": 28,
+      "swap_used_mib": 5789.31,
+      "swapout_mib": 101594.46875,
+      "resident_models": [
+        {
+          "name": "qwen3:1.7b",
+          "digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+          "size": 1106750995,
+          "size_vram": 1106750995,
+          "context_length": 2048
+        }
+      ]
+    },
+    {
+      "free_percent": 28,
+      "swap_used_mib": 5789.31,
+      "swapout_mib": 101594.46875,
+      "resident_models": [
+        {
+          "name": "qwen3:1.7b",
+          "digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+          "size": 1106750995,
+          "size_vram": 1106750995,
+          "context_length": 2048
+        }
+      ]
+    },
+    {
+      "free_percent": 29,
+      "swap_used_mib": 5789.31,
+      "swapout_mib": 101594.46875,
+      "resident_models": [
+        {
+          "name": "qwen3:1.7b",
+          "digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+          "size": 1106750995,
+          "size_vram": 1106750995,
+          "context_length": 2048
+        }
+      ]
+    },
+    {
+      "free_percent": 29,
+      "swap_used_mib": 5789.31,
+      "swapout_mib": 101594.46875,
+      "resident_models": [
+        {
+          "name": "qwen3:1.7b",
+          "digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+          "size": 1106750995,
+          "size_vram": 1106750995,
+          "context_length": 2048
+        }
+      ]
+    },
+    {
+      "free_percent": 28,
+      "swap_used_mib": 5733.31,
+      "swapout_mib": 101594.46875,
+      "resident_models": [
+        {
+          "name": "qwen3:1.7b",
+          "digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+          "size": 1106750995,
+          "size_vram": 1106750995,
+          "context_length": 2048
+        }
+      ]
+    },
+    {
+      "free_percent": 28,
+      "swap_used_mib": 5725.31,
+      "swapout_mib": 101594.46875,
+      "resident_models": [
+        {
+          "name": "qwen3:1.7b",
+          "digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+          "size": 1106750995,
+          "size_vram": 1106750995,
+          "context_length": 2048
+        }
+      ]
+    },
+    {
+      "free_percent": 28,
+      "swap_used_mib": 5725.31,
+      "swapout_mib": 101594.46875,
+      "resident_models": [
+        {
+          "name": "qwen3:1.7b",
+          "digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+          "size": 1106750995,
+          "size_vram": 1106750995,
+          "context_length": 2048
+        }
+      ]
+    },
+    {
+      "free_percent": 28,
+      "swap_used_mib": 5725.31,
+      "swapout_mib": 101594.46875,
+      "resident_models": [
+        {
+          "name": "qwen3:1.7b",
+          "digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+          "size": 1106750995,
+          "size_vram": 1106750995,
+          "context_length": 2048
+        }
+      ]
+    },
+    {
+      "free_percent": 28,
+      "swap_used_mib": 5725.31,
+      "swapout_mib": 101594.46875,
+      "resident_models": [
+        {
+          "name": "qwen3:1.7b",
+          "digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+          "size": 1106750995,
+          "size_vram": 1106750995,
+          "context_length": 2048
+        }
+      ]
+    },
+    {
+      "free_percent": 28,
+      "swap_used_mib": 5725.31,
+      "swapout_mib": 101594.46875,
+      "resident_models": [
+        {
+          "name": "qwen3:1.7b",
+          "digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+          "size": 1106750995,
+          "size_vram": 1106750995,
+          "context_length": 2048
+        }
+      ]
+    },
+    {
+      "free_percent": 28,
+      "swap_used_mib": 5725.31,
+      "swapout_mib": 101594.46875,
+      "resident_models": [
+        {
+          "name": "qwen3:1.7b",
+          "digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+          "size": 1106750995,
+          "size_vram": 1106750995,
+          "context_length": 2048
+        }
+      ]
+    }
+  ],
+  "complete": true,
+  "stop": null,
+  "run_sha256": "9d8d9ae71b6f2a257b1358a026c95cf06b32935dbd35eef9620922370cd142b0",
+  "trials_sha256": "7e7c10225d633ef9eebbbecade717e9281a6d2a0de9aa9ef5f3205b04ea4ddfa"
+}

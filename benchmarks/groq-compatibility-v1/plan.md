@@ -1,0 +1,12 @@
+# Groq text-code compatibility registration
+
+Registered after the compatibility smoke and before this configuration's full validation run on 7 December 2026. This uses the same sealed 36 validation fixtures, independent verifier, task seed, temperature zero request, reasoning effort low, attempt limits, Phase 3 evidence gate and qualification decision as pilot-36-v1. Candidate order is GPT-OSS 20B, Qwen 3.8 27B, then GPT-OSS 120B, all via the confirmed Groq Free organization and on-demand tier. Stop at the first qualifying candidate. Qualification requires 15–29 verified successes, coverage of every family, complete measured usage and no registered provider/budget/truncation failure. No output from the smoke enters qualification or the memory snapshot.
+
+The configuration is `text-code`. It uses stock smolagents CodeAgent with compact system instructions, text responses, and no native API `tools` or structured-output request. The local executor exposes fixture access and final submission. It interprets an allowlisted Python subset; raw files, imports, eval, reflection and arbitrary calls are unavailable. The trusted reader represents JSON as data and CSV as rows including headers. Python questions remain source text. The Python action itself and each fixture/final call are counted against the existing tool budget. Use the same execution profile, source digest, model settings and budget in all future paired arms. Never aggregate this configuration with the native-tool runs. The unchanged verifier judges the final value.
+
+Groq's on-demand quota counters are reported as response observations. Retain incomplete receipts. A native `tool_use_failed` output rejection is recoverable inside the existing action and request limits, with no inference usage imputed for its 400 response. Genuine request/authentication errors remain infrastructure failures. No new eligibility threshold or scoring relaxation applies to the text-code qualification.
+
+
+## Recovery correction recorded before the Qwen run
+
+The first GPT-OSS 20B text-code checkpoint already failed the registered gate on budget and truncation and then stopped when Groq returned a tool-use rejection despite an empty native tool list. The original checkpoint is preserved. Apply the same bounded model-output recovery to that provider error in text-code mode, retaining the unmeasured attempt and unchanged qualification gate. Register the corrected source digest for the next candidate; do not resume a checkpoint with a different runner implementation.
